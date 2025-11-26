@@ -1,0 +1,41 @@
+public class Graph {
+    private int[][] adjMatrix;   // adjacency matrix
+    private int numVertices;     // number of vertices
+
+    // Constructor
+    public Graph(int numVertices) {
+        this.numVertices = numVertices;
+        adjMatrix = new int[numVertices][numVertices];
+    }
+
+    // Method to add a directed edge
+    public void addEdge(int src, int dest) {
+        adjMatrix[src][dest] = 1;     // directed edge from src → dest
+    }
+
+    // Method to display adjacency matrix
+    public void displayMatrix() {
+        System.out.println("Adjacency Matrix:");
+        for (int i = 0; i < numVertices; i++) {
+            for (int j = 0; j < numVertices; j++) {
+                System.out.print(adjMatrix[i][j] + " ");
+            }
+            System.out.println();
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Graph graph = new Graph(5); // vertices: 0,1,2,3,4
+
+        // Adding directed edges
+        graph.addEdge(0, 1);
+        graph.addEdge(1, 2);
+        graph.addEdge(1, 3);
+        graph.addEdge(2, 3);
+        graph.addEdge(3, 4);
+
+        // Display adjacency matrix
+        graph.displayMatrix();
+    }
+}
